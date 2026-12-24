@@ -1793,30 +1793,39 @@
   async function startBackgroundVoiceService() {
     try {
       if (!window.Capacitor || !window.Capacitor.Plugins || !window.Capacitor.Plugins.ForegroundService) {
-        alert('Plugin pawa jayni! build.yml diye notun APK build koro.');
         return;
       }
       const FS = window.Capacitor.Plugins.ForegroundService;
 
-      // Age Notification permission chao
+      // 1. Notification permission chao
       await FS.requestPermissions();
 
-      // Service start koro (smallIcon charai default icon nebe)
+      // 2. Notification channel create koro (Android 8+ er jonno joruri)
+      if (FS.createNotificationChannel) {
+        await FS.createNotificationChannel({
+          id: 'team_iconic_voice',
+          name: 'TEAM ICONIC Voice',
+          description: 'Keeps voice chat active in background',
+          importance: 3
+        });
+      }
+
+      // 3. Service start koro (drawable-er guaranteed icon diye)
       await FS.startForegroundService({
         id: 1001,
         title: 'TEAM ICONIC Voice',
         body: 'Voice chat active in background',
-        buttons: [],
-        notificationChannelId: 'team_iconic_voice'
+        smallIcon: 'ic_stat_voice',
+        notificationChannelId: 'team_iconic_voice',
+        silent: true
       });
     } catch (e) {
       alert('Service Error: ' + (e.message || JSON.stringify(e)));
     }
   }
 
-  // App open korar 3 second por start hobe
   window.addEventListener('load', () => {
-    setTimeout(startBackgroundVoiceService, 3000);
+    setTimeout(startBackgroundVoiceService, 2500);
   });
   </script>
   
