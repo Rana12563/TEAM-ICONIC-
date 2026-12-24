@@ -32,9 +32,10 @@ jobs:
       - name: Initialize Capacitor Android
         run: |
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capawesome-team/capacitor-android-foreground-service
           npx cap init "TEAM ICONIC" "com.teamicanic.voice" --web-dir www
           npx cap add android
+          npx cap sync android
 
       - name: Add Background & Microphone Permissions
         run: |
@@ -44,7 +45,11 @@ jobs:
           <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\
           <uses-permission android:name="android.permission.WAKE_LOCK" />\
           <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />\
-          <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />' "$MANIFEST"
+          <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />\
+          <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />' "$MANIFEST"
+
+          sed -i '/<\/application>/i \
+          <service android:name="io.capawesome.capacitorjs.plugins.foregroundservice.AndroidForegroundService" android:foregroundServiceType="microphone" android:exported="false" />' "$MANIFEST"
 
       - name: Build Debug APK
         run: |
