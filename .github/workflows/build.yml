@@ -37,6 +37,11 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Copy valid notification icon to drawable
+        run: |
+          mkdir -p android/app/src/main/res/drawable
+          cp android/app/src/main/res/mipmap-hdpi/ic_launcher.png android/app/src/main/res/drawable/ic_stat_voice.png
+
       - name: Add Background & Microphone Permissions
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
