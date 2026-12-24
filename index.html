@@ -1789,5 +1789,29 @@
       document.getElementById('closeCalloutsBtn').addEventListener('click', () => drawer.classList.add('translate-x-full'));
     });
   </script>
+  <script>
+  async function startBackgroundVoiceService() {
+    try {
+      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.ForegroundService) {
+        const FS = window.Capacitor.Plugins.ForegroundService;
+        await FS.requestPermissions();
+        await FS.startForegroundService({
+          id: 1001,
+          title: 'TEAM ICONIC Voice',
+          body: 'Voice chat active in background',
+          smallIcon: 'ic_stat_icon_config_sample'
+        });
+      }
+    } catch (e) {
+      console.log('Foreground Service error:', e);
+    }
+  }
+
+  // App open howar 2 second por automatic background service start hobe
+  window.addEventListener('load', () => {
+    setTimeout(startBackgroundVoiceService, 2000);
+  });
+  </script>
+  
 </body>
 </html>
